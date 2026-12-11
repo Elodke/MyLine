@@ -2,13 +2,14 @@
   "domain": "lejer_eonromania",
   "name": "E-ON România (Lejer)",
   "codeowners": [
-    "@tbutiu"
+    "@tbutiu",
+    "@Elodke"
   ],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/tbutiu/lejer_eonromania",
+  "documentation": "https://github.com/Elodke/MyLine",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/tbutiu/lejer_eonromania/issues",
+  "issue_tracker": "https://github.com/Elodke/MyLine/issues",
   "requirements": [],
   "version": "2.2.0"
 }

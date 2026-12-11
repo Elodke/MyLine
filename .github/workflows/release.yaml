@@ -41,8 +41,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.RELEASE_TAG }}
-          draft: true
+          draft: false
           files: ${{ runner.temp }}/lejer_eonromania.zip
-          body: >
-            [![Downloads](https://img.shields.io/github/downloads/tbutiu/lejer_eonromania/${{ env.RELEASE_TAG }}/total?style=flat-square)](https://github.com/tbutiu/lejer_eonromania/releases)
           generate_release_notes: true

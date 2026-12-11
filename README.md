@@ -67,15 +67,15 @@ Fiecare contract este reprezentat ca un **Device** separat în Home Assistant, g
 
 ### 💡 Prin HACS (Recomandat):
 
-[![Deschide instanța ta Home Assistant și depozitul în Magazinul Comunității Home Assistant.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=https%3A%2F%2Fgithub.com%2Ftbutiu&repository=lejer_eonromania&category=Bills)
+[![Deschide instanța ta Home Assistant și depozitul în Magazinul Comunității Home Assistant.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Elodke&repository=MyLine&category=integration)
 
 1. Apasă pe butonul de mai sus pentru a deschide depozitul direct în HACS.
-2. Sau adaugă manual [depozitul](https://github.com/tbutiu/lejer_eonromania) în HACS > Integrations > Custom repositories.
+2. Sau adaugă manual depozitul `https://github.com/Elodke/MyLine` în HACS > meniul ⋮ > Custom repositories, cu tipul **Integration**.
 3. Caută **E-ON România** și instalează.
 4. Restart Home Assistant.
 
 ### ✋ Manual:
-1. Descarcă [ultima versiune](https://github.com/tbutiu/lejer_eonromania/releases).
+1. Descarcă [ultima versiune](https://github.com/Elodke/MyLine/releases).
 2. Copiază folderul `custom_components/lejer_eonromania` în folderul `config/custom_components` al serverului tău.
 3. Restart Home Assistant.
 
@@ -141,4 +141,4 @@ Mulțumesc! 🤗
 ## 🧑‍💻 Contribuții & Credite
 
 Proiect Open Source. Contribuțiile sunt binevenite prin Pull Requests.
-Bazat pe munca inițială a lui [@cnecrea](https://github.com/cnecrea). Dezvoltat și menținut de [@tbutiu](https://github.com/tbutiu).
+Bazat pe munca inițială a lui [@cnecrea](https://github.com/cnecrea). Dezvoltat de [@tbutiu](https://github.com/tbutiu) ([proiectul original](https://github.com/tbutiu/lejer_eonromania)). Această variantă, cu suport pentru autentificarea în doi pași, este menținută de [@Elodke](https://github.com/Elodke).

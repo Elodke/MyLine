@@ -11,12 +11,36 @@
                     "cod_incasare": "Zahlungscode",
                     "update_interval": "Aktualisierungsintervall (Sekunden)"
                 }
+            },
+            "mfa": {
+                "title": "Bestätigungscode",
+                "description": "E-ON hat einen Bestätigungscode per {method} an {recipient} gesendet. Geben Sie ihn unten ein. Der Code ist etwa {validity} Sekunden gültig; ist er abgelaufen, aktivieren Sie das Kästchen, um einen neuen zu erhalten.",
+                "data": {
+                    "code": "Bestätigungscode (6 Ziffern)",
+                    "resend": "Neuen Code senden"
+                }
+            },
+            "reauth_confirm": {
+                "title": "Erneut bei E-ON anmelden",
+                "description": "Die E-ON-Sitzung für {username} ist abgelaufen und konnte nicht automatisch erneuert werden. Senden Sie das Formular ab, um einen neuen Bestätigungscode zu erhalten. Lassen Sie das Passwort leer, um das gespeicherte beizubehalten.",
+                "data": {
+                    "password": "Passwort"
+                }
             }
         },
         "error": {
             "auth_failed": "Authentifizierung fehlgeschlagen. Bitte überprüfen Sie Ihre Eingaben.",
             "connection_error": "Verbindungsfehler. Bitte versuchen Sie es später erneut.",
-            "invalid_cod_incasare": "Der Zahlungscode muss genau 12 Ziffern haben."
+            "invalid_cod_incasare": "Der Zahlungscode muss genau 12 Ziffern haben.",
+            "invalid_code": "Der Bestätigungscode ist nicht korrekt. Bitte prüfen und erneut versuchen.",
+            "expired_code": "Der Bestätigungscode ist abgelaufen. Aktivieren Sie „Neuen Code senden“ und senden Sie das Formular ab.",
+            "invalid_code_format": "Geben Sie den 6-stelligen Code aus der Nachricht ein.",
+            "code_resent": "Ein neuer Bestätigungscode wurde gesendet. Geben Sie ihn unten ein.",
+            "unknown": "E-ON hat die Anfrage abgelehnt. Prüfen Sie das Home-Assistant-Protokoll; die Integration benötigt möglicherweise ein Update."
+        },
+        "abort": {
+            "already_configured": "Dieses Konto ist bereits konfiguriert.",
+            "reauth_successful": "Erneute Anmeldung erfolgreich."
         }
     },
     "options": {

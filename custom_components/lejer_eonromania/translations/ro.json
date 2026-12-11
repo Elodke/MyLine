@@ -11,12 +11,36 @@
                     "cod_incasare": "Cod de încasare",
                     "update_interval": "Interval de actualizare (secunde)"
                 }
+            },
+            "mfa": {
+                "title": "Cod de verificare",
+                "description": "E-ON a trimis un cod de verificare prin {method} către {recipient}. Introduceți-l mai jos. Codul este valabil aproximativ {validity} secunde; dacă a expirat, bifați căsuța pentru a primi unul nou.",
+                "data": {
+                    "code": "Cod de verificare (6 cifre)",
+                    "resend": "Trimite-mi un cod nou"
+                }
+            },
+            "reauth_confirm": {
+                "title": "Autentificați-vă din nou la E-ON",
+                "description": "Sesiunea E-ON pentru {username} a expirat și nu a putut fi reînnoită automat. Trimiteți formularul pentru a primi un cod de verificare nou. Lăsați parola goală pentru a o păstra pe cea salvată.",
+                "data": {
+                    "password": "Parolă"
+                }
             }
         },
         "error": {
             "auth_failed": "Autentificare eșuată. Verificați datele introduse.",
             "connection_error": "Eroare de conexiune. Încercați din nou mai târziu.",
-            "invalid_cod_incasare": "Codul de încasare trebuie să aibă exact 12 cifre."
+            "invalid_cod_incasare": "Codul de încasare trebuie să aibă exact 12 cifre.",
+            "invalid_code": "Codul de verificare nu este corect. Verificați-l și încercați din nou.",
+            "expired_code": "Codul de verificare a expirat. Bifați „Trimite-mi un cod nou” și trimiteți formularul pentru a primi altul.",
+            "invalid_code_format": "Introduceți codul de 6 cifre din mesaj.",
+            "code_resent": "A fost trimis un cod de verificare nou. Introduceți-l mai jos.",
+            "unknown": "E-ON a respins cererea. Verificați jurnalul Home Assistant; este posibil ca integrarea să necesite o actualizare."
+        },
+        "abort": {
+            "already_configured": "Acest cont este deja configurat.",
+            "reauth_successful": "Reautentificare reușită."
         }
     },
     "options": {

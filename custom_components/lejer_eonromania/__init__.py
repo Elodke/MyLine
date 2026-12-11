@@ -21,12 +21,17 @@
 """The E-ON Romania integration."""
 
 import logging
+from datetime import timedelta
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers import config_validation as cv
 
-from .const import DOMAIN, DEFAULT_UPDATE_INTERVAL
+from .const import (
+    DOMAIN, DEFAULT_UPDATE_INTERVAL, CONF_SESSION, CONF_UPDATE_INTERVAL,
+    TOKEN_KEEPALIVE_INTERVAL,
+)
 from .api import EonApiClient
 from .coordinator import EonRomaniaCoordinator
 from . import sensor, button
@@ -52,9 +57,27 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
     session = async_get_clientsession(hass)
     username = entry.data["username"]
     password = entry.data["password"]
-    update_interval = entry.options.get("update_interval", DEFAULT_UPDATE_INTERVAL)
+    update_interval = entry.options.get(
+        CONF_UPDATE_INTERVAL,
+        entry.data.get(CONF_UPDATE_INTERVAL, DEFAULT_UPDATE_INTERVAL),
+    )
 
     api_client = EonApiClient(session, username, password)
+
+    # Reuse the session saved by the config flow or by a previous run, so a
+    # restart needs neither a new login nor a new verification code.
+    api_client.restore_session(entry.data.get(CONF_SESSION))
+
+    @callback
+    def _persist_session(session_data: dict) -> None:
+        """Save renewed tokens in the config entry."""
+        if entry.data.get(CONF_SESSION) == session_data:
+            return
+        hass.config_entries.async_update_entry(
+            entry, data={**entry.data, CONF_SESSION: session_data}
+        )
+
+    api_client.set_session_listener(_persist_session)
 
     # Creăm un singur DataUpdateCoordinator pentru toate datele
     coordinator = EonRomaniaCoordinator(
@@ -72,6 +95,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         "api_client": api_client,
     }
 
+    # Keep the session alive between updates (refresh only, never a login).
+    async def _keepalive(_now) -> None:
+        await api_client.async_keepalive()
+
+    entry.async_on_unload(
+        async_track_time_interval(
+            hass, _keepalive, timedelta(seconds=TOKEN_KEEPALIVE_INTERVAL)
+        )
+    )
+
     # Încărcăm platformele
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
@@ -83,7 +116,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry):
     """Descărcarea intrării din config_entries."""
     _LOGGER.debug("Descărcarea intrării pentru %s", DOMAIN)
-    unload_ok = await hass.config_entries.async_unload_platforms(entry, ["sensor"])
+    unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:
         hass.data[DOMAIN].pop(entry.entry_id)
     return unload_ok

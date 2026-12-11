@@ -11,12 +11,36 @@
                     "cod_incasare": "Payment code",
                     "update_interval": "Update interval (seconds)"
                 }
+            },
+            "mfa": {
+                "title": "Verification code",
+                "description": "E-ON sent a {method} verification code to {recipient}. Enter it below. The code is valid for about {validity} seconds; if it expired, tick the box to get a new one.",
+                "data": {
+                    "code": "Verification code (6 digits)",
+                    "resend": "Send me a new code"
+                }
+            },
+            "reauth_confirm": {
+                "title": "Sign in to E-ON again",
+                "description": "The E-ON session for {username} expired and could not be renewed automatically. Submit to receive a new verification code. Leave the password empty to keep the saved one.",
+                "data": {
+                    "password": "Password"
+                }
             }
         },
         "error": {
             "auth_failed": "Authentication failed. Please check your credentials.",
             "connection_error": "Connection error. Please try again later.",
-            "invalid_cod_incasare": "The payment code must be exactly 12 digits."
+            "invalid_cod_incasare": "The payment code must be exactly 12 digits.",
+            "invalid_code": "The verification code is not correct. Check it and try again.",
+            "expired_code": "The verification code has expired. Tick \"Send me a new code\" and submit to get a new one.",
+            "invalid_code_format": "Enter the 6-digit code from the message.",
+            "code_resent": "A new verification code was sent. Enter it below.",
+            "unknown": "E-ON rejected the request. Check the Home Assistant log; the integration may need an update."
+        },
+        "abort": {
+            "already_configured": "This account is already configured.",
+            "reauth_successful": "Signed in again successfully."
         }
     },
     "options": {

@@ -51,7 +51,13 @@ Fiecare contract este reprezentat ca un **Device** separat în Home Assistant, g
 3. Introdu:
    - **Nume utilizator**: Adresa de email a contului E-ON MyLine.
    - **Parolă**: Parola contului.
-4. **Gata!** Integrarea va descoperi automat toate contractele tale și va crea dispozitive pentru ele.
+4. Dacă E-ON cere **autentificare în doi pași (2FA)**, vei primi un cod de 6 cifre pe email sau SMS. Introdu-l în pasul următor. Codul expiră repede (aproximativ un minut); dacă a expirat, bifează **Trimite-mi un cod nou**.
+5. **Gata!** Integrarea va descoperi automat toate contractele tale și va crea dispozitive pentru ele.
+
+#### 🔑 Autentificare în doi pași (2FA)
+- Codul este cerut **o singură dată**, la configurare. Sesiunea este salvată și reînnoită automat în fundal, inclusiv după repornirea Home Assistant.
+- Dacă sesiunea nu mai poate fi reînnoită (de exemplu Home Assistant a fost oprit mult timp), apare notificarea **Reautentificare necesară**: confirmă parola și introdu noul cod. Integrarea nu cere niciodată coduri în fundal, deci nu vei primi emailuri neașteptate.
+- Parola, codurile și token-urile nu sunt scrise în jurnal.
 
 ~~*Notă: Nu mai este necesar Codul de Încasare la configurare!*~~
 

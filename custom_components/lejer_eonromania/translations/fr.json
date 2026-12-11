@@ -11,12 +11,36 @@
                     "cod_incasare": "Code de paiement",
                     "update_interval": "Intervalle de mise à jour (secondes)"
                 }
+            },
+            "mfa": {
+                "title": "Code de vérification",
+                "description": "E-ON a envoyé un code de vérification par {method} à {recipient}. Saisissez-le ci-dessous. Le code est valable environ {validity} secondes ; s'il a expiré, cochez la case pour en recevoir un nouveau.",
+                "data": {
+                    "code": "Code de vérification (6 chiffres)",
+                    "resend": "M'envoyer un nouveau code"
+                }
+            },
+            "reauth_confirm": {
+                "title": "Reconnectez-vous à E-ON",
+                "description": "La session E-ON de {username} a expiré et n'a pas pu être renouvelée automatiquement. Validez pour recevoir un nouveau code de vérification. Laissez le mot de passe vide pour conserver celui enregistré.",
+                "data": {
+                    "password": "Mot de passe"
+                }
             }
         },
         "error": {
             "auth_failed": "Échec de l'authentification. Veuillez vérifier vos informations.",
             "connection_error": "Erreur de connexion. Veuillez réessayer plus tard.",
-            "invalid_cod_incasare": "Le code de paiement doit comporter exactement 12 chiffres."
+            "invalid_cod_incasare": "Le code de paiement doit comporter exactement 12 chiffres.",
+            "invalid_code": "Le code de vérification est incorrect. Vérifiez-le et réessayez.",
+            "expired_code": "Le code de vérification a expiré. Cochez « M'envoyer un nouveau code » et validez.",
+            "invalid_code_format": "Saisissez le code à 6 chiffres reçu dans le message.",
+            "code_resent": "Un nouveau code de vérification a été envoyé. Saisissez-le ci-dessous.",
+            "unknown": "E-ON a rejeté la requête. Consultez le journal de Home Assistant ; l'intégration nécessite peut-être une mise à jour."
+        },
+        "abort": {
+            "already_configured": "Ce compte est déjà configuré.",
+            "reauth_successful": "Reconnexion réussie."
         }
     },
     "options": {

@@ -32,6 +32,9 @@ DEFAULT_UPDATE_INTERVAL: Final = 3600
 BASE_URL: Final = "https://api2.eon.ro"
 URLS: Final = {
     "login": f"{BASE_URL}/users/v1/userauth/login",
+    "refresh_token": f"{BASE_URL}/users/v1/userauth/refresh-token",
+    "mfa_login": f"{BASE_URL}/users/v1/second-factor-auth/login",
+    "mfa_resend": f"{BASE_URL}/users/v1/second-factor-auth/resend-code",
     "dateuser": f"{BASE_URL}/partners/v2/account-contracts/{{cod_incasare}}",
     "citireindex": f"{BASE_URL}/meterreadings/v1/meter-reading/{{cod_incasare}}/index",
     "conventieconsum": f"{BASE_URL}/meterreadings/v1/consumption-convention/{{cod_incasare}}",
@@ -65,7 +68,29 @@ HEADERS_POST: Final = {
     "sec-ch-ua-platform": '"Windows"',
     "Origin": "https://www.eon.ro",
     "Referer": "https://www.eon.ro/myline/facturile-mele",
+    # Required by the API: without it every login is rejected with HTTP 400 / code 6075.
+    "x-client-source": "mylineWeb",
 }
+
+# Authentication error codes returned by the API (HTTP 400, JSON field "code")
+API_CODE_MFA_REQUIRED: Final = "6054"
+API_CODE_MFA_INVALID: Final = "6055"
+API_CODE_INVALID_HEADER: Final = "6075"
+API_CODE_BAD_CREDENTIALS: Final = "6101"
+
+# Config entry keys
+CONF_USERNAME: Final = "username"
+CONF_PASSWORD: Final = "password"
+CONF_UPDATE_INTERVAL: Final = "update_interval"
+CONF_SESSION: Final = "session"
+
+# Token handling
+AUTH_TIMEOUT: Final = 20  # seconds, per authentication request
+TOKEN_DEFAULT_LIFETIME: Final = 3600  # used when the API does not report expires_in
+TOKEN_EXPIRY_MARGIN: Final = 300  # renew when less than this many seconds are left
+TOKEN_KEEPALIVE_INTERVAL: Final = 300  # how often the keep-alive check runs
+MFA_DEFAULT_VALIDITY: Final = 60  # seconds, used when the API does not report it
+MFA_CODE_LENGTH: Final = 6
 
 # Data Keys
 KEY_CONTRACTS: Final = "contracts"

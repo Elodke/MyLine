@@ -29,7 +29,15 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from unittest.mock import MagicMock
 import sys
 
+import importlib.util
+
+# With Home Assistant installed (see requirements_test.txt) the real modules
+# are used; replacing them would break every other test in the same run.
+_REAL_HA = importlib.util.find_spec("homeassistant") is not None
+
 def mock_module(name, pkg=False):
+    if _REAL_HA:
+        return None
     m = MagicMock()
     if pkg:
         m.__path__ = []
@@ -69,18 +77,22 @@ class MockClass:
     def __init__(self, *args, **kwargs):
         pass
 
-sys.modules["homeassistant.helpers.update_coordinator"].DataUpdateCoordinator = MockClass
-sys.modules["homeassistant.helpers.update_coordinator"].CoordinatorEntity = MockClass
-sys.modules["homeassistant.components.sensor"].SensorEntity = MockClass
-sys.modules["homeassistant.components.binary_sensor"].BinarySensorEntity = MockClass
-sys.modules["homeassistant.components.button"].ButtonEntity = MockClass
-sys.modules["homeassistant.helpers.entity"].Entity = MockClass
+if not _REAL_HA: sys.modules["homeassistant.helpers.update_coordinator"].DataUpdateCoordinator = MockClass
+if not _REAL_HA: sys.modules["homeassistant.helpers.update_coordinator"].CoordinatorEntity = MockClass
+if not _REAL_HA: sys.modules["homeassistant.components.sensor"].SensorEntity = MockClass
+if not _REAL_HA: sys.modules["homeassistant.components.binary_sensor"].BinarySensorEntity = MockClass
+if not _REAL_HA: sys.modules["homeassistant.components.button"].ButtonEntity = MockClass
+if not _REAL_HA: sys.modules["homeassistant.helpers.entity"].Entity = MockClass
 
 import logging
 import asyncio
 import json
 import aiohttp
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+except ImportError:  # optional: only needed to read credentials from .env
+    def load_dotenv():
+        return False
 
 from custom_components.lejer_eonromania.api import EonApiClient
 from custom_components.lejer_eonromania.const import (

@@ -11,12 +11,36 @@
                     "cod_incasare": "Código de pago",
                     "update_interval": "Intervalo de actualización (segundos)"
                 }
+            },
+            "mfa": {
+                "title": "Código de verificación",
+                "description": "E-ON envió un código de verificación por {method} a {recipient}. Introdúzcalo abajo. El código es válido unos {validity} segundos; si ha caducado, marque la casilla para recibir uno nuevo.",
+                "data": {
+                    "code": "Código de verificación (6 dígitos)",
+                    "resend": "Enviarme un código nuevo"
+                }
+            },
+            "reauth_confirm": {
+                "title": "Vuelva a iniciar sesión en E-ON",
+                "description": "La sesión de E-ON de {username} ha caducado y no se pudo renovar automáticamente. Envíe el formulario para recibir un nuevo código de verificación. Deje la contraseña vacía para conservar la guardada.",
+                "data": {
+                    "password": "Contraseña"
+                }
             }
         },
         "error": {
             "auth_failed": "La autenticación falló. Verifique sus credenciales.",
             "connection_error": "Error de conexión. Por favor, inténtelo de nuevo más tarde.",
-            "invalid_cod_incasare": "El código de pago debe tener exactamente 12 dígitos."
+            "invalid_cod_incasare": "El código de pago debe tener exactamente 12 dígitos.",
+            "invalid_code": "El código de verificación no es correcto. Revíselo e inténtelo de nuevo.",
+            "expired_code": "El código de verificación ha caducado. Marque «Enviarme un código nuevo» y envíe el formulario.",
+            "invalid_code_format": "Introduzca el código de 6 dígitos del mensaje.",
+            "code_resent": "Se envió un nuevo código de verificación. Introdúzcalo abajo.",
+            "unknown": "E-ON rechazó la solicitud. Revise el registro de Home Assistant; puede que la integración necesite una actualización."
+        },
+        "abort": {
+            "already_configured": "Esta cuenta ya está configurada.",
+            "reauth_successful": "Sesión iniciada de nuevo correctamente."
         }
     },
     "options": {

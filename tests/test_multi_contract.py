@@ -22,7 +22,15 @@ import sys
 from unittest.mock import MagicMock
 
 # Mock HA modules before importing custom_components
+import importlib.util
+
+# With Home Assistant installed (see requirements_test.txt) the real modules
+# are used; replacing them would break every other test in the same run.
+_REAL_HA = importlib.util.find_spec("homeassistant") is not None
+
 def mock_module(name, pkg=False):
+    if _REAL_HA:
+        return None
     m = MagicMock()
     if pkg:
         m.__path__ = []
@@ -58,12 +66,12 @@ class MockClass:
     def __init__(self, *args, **kwargs):
         pass
 
-sys.modules["homeassistant.helpers.update_coordinator"].DataUpdateCoordinator = MockClass
-sys.modules["homeassistant.helpers.update_coordinator"].CoordinatorEntity = MockClass
-sys.modules["homeassistant.components.sensor"].SensorEntity = MockClass
-sys.modules["homeassistant.components.binary_sensor"].BinarySensorEntity = MockClass
-sys.modules["homeassistant.components.button"].ButtonEntity = MockClass
-sys.modules["homeassistant.helpers.entity"].Entity = MockClass
+if not _REAL_HA: sys.modules["homeassistant.helpers.update_coordinator"].DataUpdateCoordinator = MockClass
+if not _REAL_HA: sys.modules["homeassistant.helpers.update_coordinator"].CoordinatorEntity = MockClass
+if not _REAL_HA: sys.modules["homeassistant.components.sensor"].SensorEntity = MockClass
+if not _REAL_HA: sys.modules["homeassistant.components.binary_sensor"].BinarySensorEntity = MockClass
+if not _REAL_HA: sys.modules["homeassistant.components.button"].ButtonEntity = MockClass
+if not _REAL_HA: sys.modules["homeassistant.helpers.entity"].Entity = MockClass
 
 import pytest
 from unittest.mock import MagicMock, AsyncMock, patch
@@ -98,14 +106,13 @@ MOCK_CITIRE = {"indexDetails": {"devices": []}}
 MOCK_INVOICES = []
 
 @pytest.mark.asyncio
-async def test_coordinator_multi_contract():
+async def test_coordinator_multi_contract(hass):
     """Test that coordinator correctly splits data for multiple contracts."""
-    
-    # Mock HASS
-    hass = MagicMock(spec=HomeAssistant)
     
     # Mock API Client
     api_client = MagicMock()
+    api_client.async_ensure_authenticated = AsyncMock(return_value=True)
+    api_client.reauth_required = False
     api_client.async_fetch_account_contracts_list = AsyncMock(return_value=MOCK_CONTRACTS_LIST)
     api_client.async_fetch_user_wallet = AsyncMock(return_value={})
     

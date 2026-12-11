@@ -20,7 +20,8 @@
 
 import logging
 from datetime import timedelta
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
+from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.core import HomeAssistant
 
 from .api import EonApiClient
@@ -53,7 +54,16 @@ class EonRomaniaCoordinator(DataUpdateCoordinator):
 
     async def _async_update_data(self):
         """Fetch data from API using defined keys."""
-        
+
+        # 0. Authentication - without a session there is nothing to fetch.
+        # ConfigEntryAuthFailed starts Home Assistant's reauthentication flow.
+        if not await self.api_client.async_ensure_authenticated():
+            if self.api_client.reauth_required:
+                raise ConfigEntryAuthFailed(
+                    "E-ON session expired; a new verification code is required."
+                )
+            raise UpdateFailed("Could not authenticate with the E-ON API.")
+
         # 1. General Data - Get all contracts
         contracts_data = await self.api_client.async_fetch_account_contracts_list()
         user_wallet_data = await self.api_client.async_fetch_user_wallet()
@@ -138,6 +148,12 @@ class EonRomaniaCoordinator(DataUpdateCoordinator):
                 KEY_PAYMENT_NOTICES: payment_notices_data,
                 KEY_PAYMENTS: payments_data,
             }
+
+        # The session may have been lost half-way through the update.
+        if self.api_client.reauth_required:
+            raise ConfigEntryAuthFailed(
+                "E-ON session expired; a new verification code is required."
+            )
 
         return {
             KEY_CONTRACTS: contracts_list,
